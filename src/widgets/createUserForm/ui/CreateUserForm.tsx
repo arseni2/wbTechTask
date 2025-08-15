@@ -1,5 +1,5 @@
-import { Box, Button, FormControl, FormHelperText, Input, InputLabel, TextField, Typography } from '@mui/material'
-import { type ChangeEvent, type FormEvent, useState } from 'react'
+import { Box, Button, TextField, Typography } from '@mui/material'
+import { type ChangeEvent, type FocusEvent, type FormEvent, useState } from 'react'
 
 export type FormValues = {
     firstName: string
@@ -43,7 +43,7 @@ export const CreateUserForm = ({
         return !newErrors.firstName && !newErrors.lastName
     }
 
-    const handleBlur = (e: ChangeEvent<HTMLInputElement>) => {
+    const handleBlur = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target
         setTouched((prev) => ({ ...prev, [name]: true }))
         setErrors((prev) => ({ ...prev, [name]: validateField(name as keyof FormValues, value) }))

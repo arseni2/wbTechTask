@@ -54,7 +54,7 @@ export const userSlice = createSlice({
             })
             .addCase(createUserThunk.fulfilled, (state, action) => {
                 state.loading = false
-                state.users.unshift(action.payload)
+                state.users.push(action.payload)
                 state.total += 1
             })
             .addCase(createUserThunk.rejected, (state) => {
